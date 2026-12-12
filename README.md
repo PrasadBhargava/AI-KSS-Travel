@@ -105,7 +105,7 @@ flowchart LR
 ```
 ai-app-starter/
 ├── app/
-│   ├── page.tsx              # The home page (a placeholder for now)
+│   ├── page.tsx              # The home page: placeholder + changelog
 │   ├── layout.tsx            # Shared HTML shell, fonts and page title
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
@@ -159,7 +159,8 @@ The workflow for each milestone:
 1. Write or read the spec (`docs/spec-template.md`).
 2. Ask your assistant to build the smallest change that meets it.
 3. Review it against `docs/critic-checklist.md`.
-4. Push, and it's live.
+4. Add an entry to the `changelog` list at the top of `app/page.tsx`.
+5. Push, and it's live.
 
 ---
 
