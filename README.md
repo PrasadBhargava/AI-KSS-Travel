@@ -116,7 +116,8 @@ ai-app-starter/
 │   └── model.ts              # GEMINI_MODEL: the one place the model ID lives
 ├── data/                     # Reference data: travel times and seasons (from M1)
 ├── docs/
-│   ├── spec-template.md      # Start every new feature spec from this
+│   ├── spec-template.md      # One-page spec: copy it for every new feature
+│   ├── specs/                # Your specs live here (README.md explains how)
 │   └── critic-checklist.md   # Review every change against this
 ├── public/                   # Static files served as-is
 ├── CLAUDE.md                 # Project rules for AI coding assistants…
@@ -156,13 +157,27 @@ A tiny server route that makes one very short Gemini call, so a bad key shows up
 
 > `next dev` adds a managed Next.js block to the end of `AGENTS.md`. That's expected; commit it with your work.
 
-The workflow for each milestone:
+### Spec first, then code
 
-1. Write or read the spec (`docs/spec-template.md`).
-2. Ask your assistant to build the smallest change that meets it.
-3. Review it against `docs/critic-checklist.md`.
-4. Add an entry to the `changelog` list at the top of `app/page.tsx`.
-5. Push, and it's live.
+Every feature starts as a one-page spec. You write what you want and how you'll know it's done; your assistant drafts the plan and waits for your approval before coding.
+
+```mermaid
+flowchart LR
+  A["✍️ You write<br/>Why · Done when · Not now"] --> B["🤖 AI drafts<br/>Plan · Tasks"]
+  B --> C{"👀 You approve?"}
+  C -- "change it" --> B
+  C -- "yes" --> D["🛠️ AI builds"]
+  D --> E["✅ Check"]
+  E --> F["🚀 Push"]
+```
+
+1. Copy `docs/spec-template.md` to `docs/specs/<milestone>-<feature>.md` and fill in the top half.
+2. Ask your assistant: *"Read docs/specs/&lt;name&gt;.md. Fill in Plan and Tasks only, then stop and wait for my approval."*
+3. Review, approve, and let it build one task at a time.
+4. Check it against the spec and `docs/critic-checklist.md`.
+5. Add an entry to the `changelog` list at the top of `app/page.tsx`, then push. It's live.
+
+Step-by-step guide with an example: [`docs/specs/README.md`](docs/specs/README.md).
 
 ---
 
