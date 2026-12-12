@@ -49,7 +49,7 @@ flowchart LR
    npm run dev
    ```
 5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner: Coming soon: your trip planner**.
-   Optional: open [http://localhost:3000/api/health](http://localhost:3000/api/health). `"ok": true` means your key works.
+   Click **😄 Tell me a joke**. A joke with **✓ Gemini is connected** means your key works.
 
 ### Put it online
 
@@ -69,7 +69,7 @@ From now on, every push to `main` redeploys automatically.
 - [ ] The project is in **your own** GitHub repo, and `.env.local` is **not** in it
 - [ ] Your `.vercel.app` link loads the same page from a phone or another browser
 - [ ] `GOOGLE_GENERATIVE_AI_API_KEY` is set in Vercel → Settings → Environment Variables
-- [ ] `/api/health` on your live link shows `"ok": true`
+- [ ] **Tell me a joke** works on your live link
 - [ ] You posted your live link in the cohort chat
 
 ---
@@ -105,18 +105,22 @@ flowchart LR
 ```
 ai-app-starter/
 ├── app/
-│   ├── page.tsx              # The home page: placeholder + changelog
+│   ├── page.tsx              # The home page: placeholder, joke button, changelog
 │   ├── layout.tsx            # Shared HTML shell, fonts and page title
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
-│       └── health/route.ts   # GET /api/health: checks your Gemini key (server only)
+│       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
+│       └── joke/route.ts     # POST /api/joke: asks Gemini for a joke (server only)
 ├── components/
+│   ├── joke-button.tsx       # "Tell me a joke" button (runs in the browser)
 │   └── rangoli.tsx           # Decorative rangoli art for the landing page
 ├── lib/
-│   └── model.ts              # GEMINI_MODEL: the one place the model ID lives
+│   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
+│   └── gemini-errors.ts      # Friendly messages for key and model problems
 ├── data/                     # Reference data: travel times and seasons (from M1)
 ├── docs/
-│   ├── spec-template.md      # Start every new feature spec from this
+│   ├── spec-template.md      # One-page spec: copy it for every new feature
+│   ├── specs/                # Your specs live here (README.md explains how)
 │   └── critic-checklist.md   # Review every change against this
 ├── public/                   # Static files served as-is
 ├── CLAUDE.md                 # Project rules for AI coding assistants…
@@ -137,18 +141,34 @@ ai-app-starter/
 | `npm run start` | Serves the production build locally (after `npm run build`) |
 | `npm run lint` | Checks the code for common mistakes |
 
-## Health check: `/api/health`
+## Checking the Gemini connection
 
-A tiny server route that makes one very short Gemini call, so a bad key shows up now and not halfway through M1.
+Two ways to check that your key works, so a problem shows up now and not halfway through M1. Both use the model in `lib/model.ts` (`gemini-3.5-flash-lite`).
 
-| Response | Meaning |
+**😄 Tell me a joke** (on the home page): the friendly way. The button calls `POST /api/joke` on your own server, which asks Gemini for a short travel joke. Your browser never sees the key.
+
+```mermaid
+sequenceDiagram
+  participant B as 🌐 Browser
+  participant S as 🔒 /api/joke (server)
+  participant G as ✨ Gemini
+  B->>S: POST /api/joke
+  S->>G: "Tell me a joke" + API key
+  G-->>S: joke
+  S-->>B: { joke }
+```
+
+**`/api/health`**: the technical way. Open it in the browser to see a JSON report.
+
+| What you see | Meaning |
 | --- | --- |
-| `200` `{"ok": true, "reply": "OK", ...}` | Key works 🎉 |
-| `503` `"... is not set"` | No key found. Check `.env.local` (then restart `npm run dev`) or Vercel's env variables (then redeploy) |
-| `502` `"Gemini rejected the API key"` | Key is wrong or was deleted. Paste it again from Google AI Studio |
-| `502` `"rate limit or quota reached"` | Too many calls. Wait a minute |
+| A joke, or `"ok": true` | Key works 🎉 |
+| "... is not set" | No key found. Check `.env.local` (then restart `npm run dev`) or Vercel's env variables (then redeploy) |
+| "Gemini rejected the API key" | Key is wrong or was deleted. Paste it again from Google AI Studio |
+| "Gemini doesn't recognise the model" | The model ID in `lib/model.ts` is wrong or retired |
+| "rate limit or quota reached" | Too many calls. Wait a minute |
 
-> Every visit to `/api/health` makes a real (tiny) Gemini call that counts against your quota, so don't share this URL around.
+> Each joke and each visit to `/api/health` is a real (small) Gemini call that counts against your quota, so don't share your link with a crowd until you add limits.
 
 ## Working with AI coding assistants
 
@@ -156,13 +176,27 @@ A tiny server route that makes one very short Gemini call, so a bad key shows up
 
 > `next dev` adds a managed Next.js block to the end of `AGENTS.md`. That's expected; commit it with your work.
 
-The workflow for each milestone:
+### Spec first, then code
 
-1. Write or read the spec (`docs/spec-template.md`).
-2. Ask your assistant to build the smallest change that meets it.
-3. Review it against `docs/critic-checklist.md`.
-4. Add an entry to the `changelog` list at the top of `app/page.tsx`.
-5. Push, and it's live.
+Every feature starts as a one-page spec. You write what you want and how you'll know it's done; your assistant drafts the plan and waits for your approval before coding.
+
+```mermaid
+flowchart LR
+  A["✍️ You write<br/>Why · Done when · Not now"] --> B["🤖 AI drafts<br/>Plan · Tasks"]
+  B --> C{"👀 You approve?"}
+  C -- "change it" --> B
+  C -- "yes" --> D["🛠️ AI builds"]
+  D --> E["✅ Check"]
+  E --> F["🚀 Push"]
+```
+
+1. Copy `docs/spec-template.md` to `docs/specs/<milestone>-<feature>.md` and fill in the top half.
+2. Ask your assistant: *"Read docs/specs/&lt;name&gt;.md. Fill in Plan and Tasks only, then stop and wait for my approval."*
+3. Review, approve, and let it build one task at a time.
+4. Check it against the spec and `docs/critic-checklist.md`.
+5. Add an entry to the `changelog` list at the top of `app/page.tsx`, then push. It's live.
+
+Step-by-step guide with an example: [`docs/specs/README.md`](docs/specs/README.md).
 
 ---
 

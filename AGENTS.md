@@ -32,11 +32,14 @@ A Next.js web app, built during a two-day workshop, that plans trips across Indi
 
 ## Workflow
 
-1. Read the milestone spec in `docs/` (new specs start from `docs/spec-template.md`).
-2. Make the smallest change that meets its acceptance criteria.
-3. Run `npm run lint` and `npm run build` before saying a task is done.
-4. Review the result against `docs/critic-checklist.md`.
-5. Explain what changed in plain language; participants are learning.
+Every feature starts from a one-page spec in `docs/specs/` (copied from `docs/spec-template.md`; see `docs/specs/README.md`).
+
+1. Read the spec. The person writes **Why**, **Done when** and **Not now**.
+2. When asked to plan, fill in **Plan** and **Tasks** only, then **stop and wait for approval**. Don't write code before the spec's status is `Approved`.
+3. Build one task at a time, with the smallest change that does it, and tick it off in the spec.
+4. Run `npm run lint` and `npm run build` before saying a task is done.
+5. Review the result against `docs/critic-checklist.md` and the spec's **Check** section.
+6. Explain what changed in plain language; participants are learning.
 
 ## Commands
 
@@ -44,6 +47,7 @@ A Next.js web app, built during a two-day workshop, that plans trips across Indi
 - `npm run build`: production build (must pass with no key)
 - `npm run lint`: ESLint
 - `GET /api/health`: checks the Gemini key with one tiny call
+- `POST /api/joke`: asks Gemini for a short joke (used by the home page's "Tell me a joke" button)
 
 <!-- BEGIN:nextjs-agent-rules -->
 
