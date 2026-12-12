@@ -1,3 +1,4 @@
+import { JokeButton } from "@/components/joke-button";
 import { Rangoli } from "@/components/rangoli";
 
 type ChangelogEntry = {
@@ -17,6 +18,7 @@ const changelog: ChangelogEntry[] = [
       "Model ID set in one place: lib/model.ts",
       "Shared project rules for AI coding assistants",
       "Night-sky landing page with rangoli-inspired art",
+      "\"Tell me a joke\" button to check the Gemini connection",
     ],
   },
 ];
@@ -44,6 +46,8 @@ export default function Home() {
         <p className="mt-10 inline-block rounded-full border border-white/25 bg-white/10 px-5 py-2 text-sm backdrop-blur-sm">
           Coming soon: your trip planner
         </p>
+
+        <JokeButton />
 
         <section aria-labelledby="changelog" className="mt-16 text-left">
           <h2
