@@ -145,7 +145,7 @@ ai-app-starter/
 
 Two ways to check that your key works, so a problem shows up now and not halfway through M1. Both use the model in `lib/model.ts` (`gemini-3.5-flash-lite`).
 
-**😄 Tell me a joke** (on the home page): the friendly way. The button calls `POST /api/joke` on your own server, which asks Gemini for a short travel joke. Your browser never sees the key.
+**😄 Tell me a joke** (on the home page): the friendly way. The button calls `POST /api/joke` on your own server, which asks Gemini for a short joke about AI or robots. Your browser never sees the key.
 
 ```mermaid
 sequenceDiagram
