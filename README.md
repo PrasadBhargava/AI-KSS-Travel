@@ -105,17 +105,24 @@ flowchart LR
 ```
 ai-app-starter/
 ├── app/
-│   ├── page.tsx              # The home page: placeholder, riddle button, changelog
+│   ├── page.tsx              # The home page: trip form, riddle button, changelog
 │   ├── layout.tsx            # Shared HTML shell, fonts and page title
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
+│       ├── chat/route.ts     # POST /api/chat: streams follow-up answers about a plan (server only)
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
+│       ├── itinerary/route.ts # POST /api/itinerary: asks Gemini for a trip plan (server only)
 │       └── riddle/route.ts   # POST /api/riddle: asks Gemini for a riddle (server only)
 ├── components/
+│   ├── itinerary-view.tsx    # The plan: title, summary, day cards, tips
 │   ├── riddle-button.tsx     # "Tell me a riddle" button (runs in the browser)
+│   ├── trip-chat.tsx         # Chat about your plan (runs in the browser)
+│   ├── trip-form.tsx         # The trip form (runs in the browser)
 │   └── rangoli.tsx           # Decorative rangoli art for the landing page
 ├── lib/
+│   ├── itinerary.ts          # Zod schemas: TripRequest (the form) and Itinerary (the plan)
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
+│   ├── prompts.ts            # The trip planner's system prompt and chat instructions
 │   └── gemini-errors.ts      # Friendly messages for key and model problems
 ├── data/                     # Reference data: travel times and seasons (from M1)
 ├── docs/
